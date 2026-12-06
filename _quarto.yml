@@ -1,0 +1,46 @@
+project:
+  type: website
+  render:
+    - index.qmd
+    - 404.qmd
+  resources:
+    - assets/
+
+website:
+  title: "Luke Arundel"
+  site-url: https://luke-arundel.github.io
+  favicon: assets/favicon.svg
+  # Link previews when the page is shared (LinkedIn, Slack, email and so on).
+  image: assets/og-image.jpg
+  image-alt: "Illustration of garden paths forking again and again towards the horizon, with one route marked in plum"
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
+
+format:
+  html:
+    theme: [cosmo, custom.scss]
+    css: fonts.css
+    lang: en-GB
+    canonical-url: true
+    page-layout: custom
+    section-divs: false
+    anchor-sections: false
+    smooth-scroll: true
+    toc: false
+    email-obfuscation: javascript
+    link-external-icon: true
+    include-in-header:
+      text: |
+        <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+        <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+        <script>
+          /* Scroll reveal: only hide sections if motion is welcome and the browser can reveal them. */
+          (function () {
+            var d = document.documentElement;
+            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            d.classList.add('reveal-on');
+            /* Safety net: if the reveal script never starts, show everything. */
+            setTimeout(function () { if (!window.revealReady) d.classList.remove('reveal-on'); }, 3000);
+          })();
+        </script>

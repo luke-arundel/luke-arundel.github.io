@@ -1,0 +1,178 @@
+---
+pagetitle: "Luke Arundel"
+description: "Luke Arundel, evaluation specialist working on social policy and meta-science."
+---
+
+```{=html}
+<!-- Tells search engines who this page is about. Only repeats what the page shows.
+     Leave the email out: it would undo the email hiding. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Luke Arundel",
+  "url": "https://luke-arundel.github.io/",
+  "jobTitle": "Senior Evaluation Manager",
+  "worksFor": { "@type": "Organization", "name": "Youth Endowment Fund" },
+  "description": "Evaluation specialist working on social policy and meta-science.",
+  "knowsAbout": ["Social policy", "Quantitative impact evaluation", "Meta-science"],
+  "sameAs": ["https://www.linkedin.com/in/luke-arundel/"]
+}
+</script>
+```
+
+::: {.site-wrap}
+
+```{=html}
+<header class="site-header">
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+```
+
+::: {#top .hero}
+
+::: {.hero-text}
+
+# Luke Arundel {.name}
+
+[Senior Evaluation Manager, Youth Endowment Fund]{.role}
+
+::: {.bio}
+I’m an evaluation specialist who has worked across three What Works Centres, designing, commissioning and quality assuring trials and quasi-experimental evaluations working with funders including the Cabinet Office, Home Office, Department for Education, MHCLG and UKRI.
+:::
+
+::: {#research .interests}
+
+## Research interests {.label}
+
+::: {.interest}
+### Social policy
+I want to work on research and evaluation that will make a meaningful difference to people's lives. I’ve worked on youth violence, homelessness, higher education, and effective charitable giving.
+:::
+
+::: {.interest}
+### Quantitative impact evaluation
+Randomised controlled trials (RCTs) and quasi-experimental designs (QEDs) are my focus, from design and power calculations to analysis.
+:::
+
+::: {.interest}
+### Meta-science
+The science of behavioural science, or the ‘what works’ of What Works. Evaluations are run by people, and people make predictable errors of judgement. We should apply the behavioural science toolkit to expert judgement in research and evaluation.
+:::
+
+:::
+
+:::
+
+```{=html}
+<figure class="illustration">
+  <img src="assets/garden-pen-on-grid.svg" width="600" height="740"
+       alt="Illustration of a person at the entrance to a garden whose paths fork again and again towards the horizon">
+</figure>
+```
+
+:::
+
+::: {#work .split-section}
+
+## Selected work {.label}
+
+::: {.split-body}
+
+- [2026]{.work-year} [[Evaluating AI homelessness interventions: a practical guide for local government](https://www.homelessnessimpact.org/publication/evaluating-ai-homelessness-interventions-a-practical-guide-for-local-government)]{.work-title} [Guide · Centre for Homelessness Impact]{.work-type}
+- [2026]{.work-year} [[Breaking the link between prison and homelessness: a justice-focused approach](https://bristoluniversitypressdigital.com/edcollchap-oa/book/9781447379690/ch008.xml)]{.work-title} [Book chapter · Co-author]{.work-type}
+- [2026]{.work-year} [[Learn Fast, Deliver Better: Innovating and Using Evidence to Reform Public Services](https://www.kcl.ac.uk/news/school-for-government-hosts-major-civil-service-conference-on-evidence-led-government)]{.work-title} [Talk · Evaluation Task Force]{.work-type}
+- [2026]{.work-year} [[The science of behavioural science](https://sanford.duke.edu/academics/executive-education/bebs/)]{.work-title} [Guest lecture · Duke University summer school]{.work-type}
+- [2025]{.work-year} [[Making an impact at scale](https://www.hepi.ac.uk/2025/03/07/making-an-impact-at-scale/)]{.work-title} [Writing · Higher Education Policy Institute]{.work-type}
+
+:::
+
+:::
+
+::: {#about .split-section .about}
+
+## About {.label}
+
+::: {.split-body .about-body}
+
+```{=html}
+<img class="photo-img" src="assets/photo.jpg" width="640" height="640"
+     alt="Luke Arundel speaking into a microphone at a lectern during a conference talk">
+```
+
+::: {.about-text}
+
+At the Youth Endowment Fund I manage a portfolio of large-scale randomised controlled trials of programmes that aim to prevent children and young people becoming involved in violence.
+
+Before this, I was Evidence and Data Lead at the Centre for Homelessness Impact, where I designed and managed trials and quasi-experimental evaluations with government partners. Before that, I was a Research Officer at TASO, where I supported evaluations, delivered training and wrote guidance on causal inference.
+
+I hold an MSc in Economics from the University of Exeter, with a focus on behavioural and experimental economics, which I studied on a Business School World Class Scholarship.
+
+Full CV available on request.
+
+:::
+
+:::
+
+:::
+
+:::
+
+::: {#contact .site-footer}
+
+::: {.footer-inner}
+
+## Working on a similar question? *Say hello.* {.footer-heading}
+
+::: {.contact-links}
+
+::: {.contact-item}
+[Email]{.contact-label}
+
+[luke.t.arundel@gmail.com](mailto:luke.t.arundel@gmail.com)
+:::
+
+::: {.contact-item}
+[LinkedIn]{.contact-label}
+
+[View my profile](https://www.linkedin.com/in/luke-arundel/)
+:::
+
+:::
+
+[This is a personal website. Views are my own.]{.disclaimer}
+
+:::
+
+:::
+
+```{=html}
+<script>
+  /* Scroll reveal: fade each section in once as it scrolls into view. Styles are in custom.scss. */
+  (function () {
+    var d = document.documentElement;
+    if (!d.classList.contains('reveal-on')) return;
+    window.revealReady = true;
+    var els = document.querySelectorAll('#work, #about, #contact .footer-inner');
+    function show(el) { el.classList.add('is-revealed'); }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+    /* Header links (#work, #about, #contact) show their section straight away. */
+    function jump() {
+      var t = location.hash && document.getElementById(location.hash.slice(1));
+      if (!t) return;
+      els.forEach(function (el) { if (el === t || t.contains(el) || el.contains(t)) show(el); });
+    }
+    window.addEventListener('hashchange', jump);
+    jump();
+  })();
+</script>
+```

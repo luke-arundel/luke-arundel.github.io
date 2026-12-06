@@ -1,0 +1,383 @@
+/*-- scss:defaults --*/
+
+// Palette: shared with the illustration
+$chalk:        #F3F2EC;
+$ink:          #1D241F;
+$plum:         #7A3B5C;   // accent
+$lichen:       #C3CCA4;
+$mauve-grey:   #E3DDE0;
+$rule:         #D2D4C6;
+$muted:        #535B50;
+$footer-rule:  #465047;
+$footer-small: #BFC5B8;
+
+// Type
+$serif-display: "Instrument Serif", Georgia, serif;
+$serif-body:    "Newsreader", Georgia, serif;
+$mono:          "DM Mono", ui-monospace, monospace;
+
+// Stop Cosmo loading its Google font. Our fonts are self-hosted: see fonts.css
+$web-font-path: false;
+
+// Bootstrap overrides
+$body-bg: $chalk;
+$body-color: $ink;
+$link-color: $ink;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$font-family-sans-serif: $serif-body;
+$font-family-base: $serif-body;
+$headings-font-family: $serif-display;
+$headings-font-weight: 400;
+$headings-color: $ink;
+
+$content-max: 1180px;
+$gutter: 32px;
+
+/*-- scss:rules --*/
+
+// ---------- Base ----------
+body {
+  margin: 0;
+  background: $chalk;
+  color: $ink;
+  font-family: $serif-body;
+}
+
+// Strip Quarto's default content padding so our layout controls spacing
+#quarto-content, main.content, .page-columns, .page-full {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+main.content { margin-top: 0 !important; }
+
+a {
+  color: $ink;
+  text-decoration: none;
+  &:hover { color: $ink; text-decoration: underline; text-underline-offset: 5px; }
+}
+
+// Clearly visible keyboard focus
+:focus-visible {
+  outline: 2px solid $plum;
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: 400;
+  color: inherit;
+}
+p { margin: 0; }
+
+.site-wrap {
+  max-width: $content-max;
+  margin: 0 auto;
+  padding: 0 $gutter;
+}
+
+// Section labels (Research interests, Selected work, About).
+// Scoped to h2: Quarto copies a heading's classes onto its wrapping section.
+h2.label {
+  font-family: $mono;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $plum;
+}
+
+// ---------- Header ----------
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid $rule;
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 32px;
+    font-family: $mono;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  // Tall enough to tap comfortably
+  a { display: inline-block; padding: 14px 0; }
+}
+
+// ---------- Opening section ----------
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px 48px;
+  padding: 40px 0 56px;
+  border-bottom: 1px solid $rule;
+}
+
+.hero-text {
+  flex: 1 1 400px;
+  min-width: 0;
+}
+
+h1.name {
+  font-family: $serif-display;
+  font-size: clamp(52px, 6.4vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.role {
+  display: block;
+  margin-top: 10px;
+  font-family: $serif-display;
+  font-style: italic;
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.2;
+  color: $plum;
+}
+
+.bio {
+  margin-top: 18px;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.interests {
+  margin-top: 28px;
+  h2.label { margin: 0 0 10px; }
+}
+
+.interest {
+  border-top: 1px solid $ink;
+  padding: 12px 0 14px;
+
+  h3 {
+    margin: 0 0 4px;
+    font-family: $serif-display;
+    font-size: 26px;
+    line-height: 1.15;
+  }
+  p { font-size: 16px; line-height: 1.45; }
+}
+
+.illustration {
+  flex: 0 1 420px; // capped so the text column leads
+  min-width: 0;
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid $ink;
+    box-sizing: border-box;
+  }
+}
+
+// ---------- Label column + body sections ----------
+.split-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  padding: 72px 0;
+
+  > h2.label {
+    flex: 0 0 180px;
+    margin: 8px 0 0;
+    line-height: normal;
+  }
+}
+
+#work { border-bottom: 1px solid $rule; }
+
+.split-body {
+  flex: 999 1 560px;
+  min-width: 0;
+}
+
+// ---------- Selected work ----------
+#work .split-body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#work .split-body li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 24px;
+  padding: 24px 0;
+  border-top: 1px solid $rule;
+
+  &:first-child { padding-top: 0; border-top: 0; }
+  &:last-child { padding-bottom: 0; }
+}
+
+.work-year {
+  flex: 0 0 64px;
+  font-family: $mono;
+  font-size: 14px;
+  color: $muted;
+}
+
+.work-title {
+  flex: 1 1 280px;
+  font-family: $serif-display;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.work-type {
+  font-family: $mono;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: $ink;
+}
+
+// ---------- About ----------
+.about-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+// Square photo on a mauve-grey mat (the illustration's sky colour),
+// framed with the same 2px ink border as the illustration.
+.photo-img {
+  flex: 0 1 240px;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-sizing: border-box;
+  padding: 12px;
+  background: $mauve-grey;
+  border: 2px solid $ink;
+}
+
+.about-text {
+  flex: 1 1 320px;
+  min-width: 0;
+
+  p {
+    margin: 0 0 16px;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  p:last-child { margin: 24px 0 0; }
+}
+
+// ---------- Footer ----------
+.site-footer {
+  background: $ink;
+  color: $chalk;
+
+  :focus-visible { outline-color: $lichen; }
+}
+
+.footer-inner {
+  max-width: $content-max;
+  margin: 0 auto;
+  padding: 80px $gutter 40px;
+}
+
+h2.footer-heading {
+  margin: 0 0 24px;
+  font-family: $serif-display;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  color: $chalk;
+
+  em { color: $lichen; }
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 80px;
+  margin-top: 8px;
+}
+
+.contact-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  p { margin: 0; }
+
+  a {
+    display: inline-block;
+    padding: 6px 0;
+    font-family: $serif-display;
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.2;
+    color: $chalk;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 7px;
+    overflow-wrap: anywhere;
+    &:hover { color: $chalk; }
+  }
+}
+
+.contact-label {
+  display: block;
+  padding: 0 0 8px;
+  font-family: $mono;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $footer-small;
+}
+
+.disclaimer {
+  display: block;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid $footer-rule;
+  font-family: $mono;
+  font-size: 12px;
+  color: $footer-small;
+}
+
+// ---------- 404 page ----------
+.not-found {
+  border-bottom: none;
+  min-height: 60vh;
+  .bio a { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+// ---------- Scroll reveal ----------
+// Only applies once the header script has added .reveal-on (motion welcome, browser able).
+.reveal-on {
+  #work, #about, #contact .footer-inner {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  #work.is-revealed, #about.is-revealed, #contact .footer-inner.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on #work, .reveal-on #about, .reveal-on #contact .footer-inner {
+    opacity: 1; transform: none; transition: none;
+  }
+}

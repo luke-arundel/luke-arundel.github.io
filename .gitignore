@@ -1,0 +1,39 @@
+# Quarto build output
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+
+# Notes for Claude Code, kept out of the public repository.
+# If you use Claude Code on the web (which works from the repository), delete these lines.
+/CLAUDE.md
+/_handoff/
+/.claude/
+
+# Local and private files
+CLAUDE.local.md
+/.claude/settings.local.json
+/private/
+*.docx
+.env
+.Renviron
+.Rhistory
+.DS_Store
+*_original
+
+# RStudio
+.Rproj.user
+.RData
+.Ruserdata
+
+# Original photo (the site uses the cleaned copy in assets/)
+/profile-image.jpeg
+
+# CV and other private drafts: never commit
+/*CV*
+/*cv*
+
+# Handoff archive (contains private notes)
+/*.zip
+
+# Private session log
+/session-log.md
